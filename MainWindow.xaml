@@ -1,0 +1,102 @@
+<Window x:Class="CentroRecargaWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tu Banca UCE — Recargas"
+        Height="580" Width="440"
+        MinHeight="500" MinWidth="380"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <DockPanel LastChildFill="True">
+
+        <Border DockPanel.Dock="Top"
+                Background="#2563EB"
+                Padding="16,14">
+ 
+            <StackPanel>
+                <TextBlock Text="Tu Banca UCE — Recargas"
+                           Foreground="White"
+                           FontSize="18"
+                           FontWeight="Bold"/>
+                <TextBlock Text="Matrícula requerida: 2023-4341"
+                           Foreground="#BFDBFE"
+                           FontSize="12"
+                           Margin="0,3,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <StackPanel DockPanel.Dock="Bottom"
+                    Margin="16,0,16,12">
+            <TextBlock Text="Historial de Recargas:"
+                       FontWeight="SemiBold"
+                       FontSize="13"
+                       Margin="0,0,0,6"/>
+ 
+            <ListBox ItemsSource="{Binding Historial}"
+                     DisplayMemberPath="ResumenHistorial"
+                     Height="130"
+                     BorderBrush="#D1D5DB"
+                     FontSize="12"
+                     Background="White"/>
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="16,14,16,8">
+
+                <TextBlock Text="Nombre:" FontSize="13" Margin="0,0,0,3"/>
+                <TextBox Text="{Binding NombreCliente, UpdateSourceTrigger=PropertyChanged}"
+                         FontSize="13"
+                         Padding="6,5"
+                         BorderBrush="#D1D5DB"
+                         Margin="0,0,0,10"/>
+
+                <TextBlock Text="Matrícula:" FontSize="13" Margin="0,0,0,3"/>
+                <TextBox Text="{Binding Matricula, UpdateSourceTrigger=PropertyChanged}"
+                         FontSize="13"
+                         Padding="6,5"
+                         BorderBrush="#D1D5DB"
+                         Margin="0,0,0,4"/>
+                <TextBlock Text="Solo la matrícula 2023-4341 está habilitada"
+                           FontSize="11"
+                           Foreground="#6B7280"
+                           Margin="0,0,0,10"/>
+
+                <TextBlock Text="Operadora:" FontSize="13" Margin="0,0,0,3"/>
+                <ComboBox ItemsSource="{Binding Operadoras}"
+                          SelectedItem="{Binding OperadoraSeleccionada}"
+                          FontSize="13"
+                          Padding="6,5"
+                          BorderBrush="#D1D5DB"
+                          Margin="0,0,0,10"/>
+
+                <TextBlock Text="Monto (RD$):" FontSize="13" Margin="0,0,0,3"/>
+                <TextBox Text="{Binding MontoTexto, UpdateSourceTrigger=PropertyChanged}"
+                         FontSize="13"
+                         Padding="6,5"
+                         BorderBrush="#D1D5DB"
+                         Margin="0,0,0,14"/>
+
+                <Button Content="Recargar"
+                        Command="{Binding RecargarCommand}"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Background="#2563EB"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Padding="0,10"
+                        Cursor="Hand"/>
+
+                <TextBlock Text="{Binding MensajeEstado}"
+                           FontSize="12"
+                           Foreground="#374151"
+                           TextWrapping="Wrap"
+                           Margin="0,10,0,0"
+                           TextAlignment="Center"/>
+
+                <Separator Margin="0,12,0,4" Background="#E5E7EB"/>
+
+            </StackPanel>
+        </ScrollViewer>
+
+    </DockPanel>
+</Window>
